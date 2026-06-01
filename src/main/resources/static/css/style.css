@@ -1,0 +1,166 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #0f766e, #14b8a6);
+    min-height: 100vh;
+    color: #1f2937;
+}
+
+.container {
+    width: 90%;
+    max-width: 1050px;
+    margin: 45px auto;
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+}
+
+.container.wide {
+    max-width: 1250px;
+}
+
+h1 {
+    text-align: center;
+    color: #0f766e;
+}
+
+h2, h3 {
+    color: #1f2937;
+}
+
+form {
+    margin-top: 18px;
+}
+
+label {
+    display: block;
+    margin-top: 14px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+textarea {
+    min-height: 90px;
+}
+
+input[type="checkbox"] {
+    width: auto;
+}
+
+.btn, button {
+    display: inline-block;
+    background: #0f766e;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    text-decoration: none;
+}
+
+.btn:hover, button:hover {
+    background: #115e59;
+}
+
+.btn-danger {
+    background: #dc2626;
+}
+
+.btn-danger:hover {
+    background: #991b1b;
+}
+
+a {
+    color: #0f766e;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 24px;
+}
+
+th {
+    background: #0f766e;
+    color: white;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.card {
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    padding: 20px;
+    border-radius: 14px;
+    margin-top: 20px;
+}
+
+.erro {
+    color: #dc2626;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.top-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 7px 10px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.badge-ok {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badge-cancelado {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.muted {
+    color: #64748b;
+}

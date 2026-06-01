@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Área do Cliente</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="container wide">
+    <h1>Área do Cliente</h1>
+
+    <div class="top-actions">
+        <a href="/logout" class="btn">Sair</a>
+    </div>
+
+    <h2>Serviços disponíveis</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Descrição detalhada</th>
+            <th>Preço vigente</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="servico : ${servicos}">
+            <td th:text="${servico.nome}"></td>
+            <td th:text="${servico.descricao}"></td>
+            <td th:text="${'R$ ' + servico.preco}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="card">
+        <h2>Novo agendamento</h2>
+        <form action="/cliente/agendar" method="post">
+            <div class="grid">
+                <div>
+                    <label>Serviço:</label>
+                    <select name="tipoServicoId" required>
+                        <option value="">Selecione</option>
+                        <option th:each="servico : ${servicos}"
+                                th:value="${servico.id}"
+                                th:text="${servico.nome + ' - R$ ' + servico.preco}"></option>
+                    </select>
+                </div>
+                <div>
+                    <label>Data:</label>
+                    <input type="date" name="data" th:value="${dataHoje}" required>
+                </div>
+                <div>
+                    <label>Horário:</label>
+                    <input type="time" name="horario" step="600" required>
+                </div>
+            </div>
+
+            <label>Observações:</label>
+            <textarea name="observacoes"></textarea>
+
+            <button type="submit">Agendar</button>
+        </form>
+        <p th:if="${erro}" th:text="${erro}" class="erro"></p>
+    </div>
+
+    <h2>Meus agendamentos</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Data</th>
+            <th>Horário</th>
+            <th>Serviço</th>
+            <th>Status</th>
+            <th>Ação</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="agendamento : ${agendamentos}">
+            <td th:text="${agendamento.data}"></td>
+            <td th:text="${agendamento.horario}"></td>
+            <td th:text="${agendamento.nomeServico}"></td>
+            <td>
+                <span th:text="${agendamento.status}"
+                      th:class="${agendamento.status.name() == 'AGENDADO' ? 'badge badge-ok' : 'badge badge-cancelado'}"></span>
+            </td>
+            <td>
+                <a class="btn" th:if="${agendamento.status.name() == 'AGENDADO'}"
+                   th:href="@{/cliente/agendamentos/{id}/editar(id=${agendamento.id})}">Editar</a>
+                <a class="btn btn-danger" th:if="${agendamento.status.name() == 'AGENDADO'}"
+                   th:href="@{/cliente/agendamentos/{id}/cancelar(id=${agendamento.id})}">Cancelar</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

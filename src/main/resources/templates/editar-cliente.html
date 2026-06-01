@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Cliente</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Editar Cliente</h1>
+    <p th:if="${erro}" th:text="${erro}" class="erro"></p>
+
+    <form th:action="@{/gestor/clientes/{id}/salvar(id=${cliente.id})}" method="post">
+        <div class="grid">
+            <div>
+                <label>Nome:</label>
+                <input type="text" name="nome" th:value="${cliente.nome}" required>
+            </div>
+            <div>
+                <label>CPF:</label>
+                <input type="text" name="cpf" th:value="${cliente.cpf}" inputmode="numeric" minlength="11" maxlength="11" pattern="[0-9]{11}" required>
+            </div>
+            <div>
+                <label>Telefone:</label>
+                <input type="text" name="telefone" th:value="${cliente.telefone}" required>
+            </div>
+            <div>
+                <label>E-mail:</label>
+                <input type="email" name="email" th:value="${cliente.email}" required>
+            </div>
+        </div>
+
+        <label>Placas:</label>
+        <input type="text" name="placas" th:value="${placasTexto}">
+
+        <button type="submit">Salvar</button>
+        <a href="/gestor/clientes" class="btn">Voltar</a>
+    </form>
+</div>
+</body>
+</html>

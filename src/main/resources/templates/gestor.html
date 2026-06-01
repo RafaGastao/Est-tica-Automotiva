@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel do Gestor</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="container wide">
+    <h1>Painel do Gestor</h1>
+
+    <div class="top-actions">
+        <a href="/gestor/servicos" class="btn">Tipos de serviço</a>
+        <a href="/gestor/clientes" class="btn">Clientes</a>
+        <a href="/gestor/agenda" class="btn">Agenda</a>
+        <a href="/logout" class="btn">Sair</a>
+    </div>
+
+    <h2>Agenda de hoje</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Data</th>
+            <th>Horário</th>
+            <th>Cliente</th>
+            <th>Serviço</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="agendamento : ${agendamentos}">
+            <td th:text="${agendamento.data}"></td>
+            <td th:text="${agendamento.horario}"></td>
+            <td th:text="${agendamento.nomeCliente}"></td>
+            <td th:text="${agendamento.nomeServico}"></td>
+            <td th:text="${agendamento.status}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

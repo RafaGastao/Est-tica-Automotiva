@@ -1,0 +1,1 @@
+spring.data.mongodb.uri=mongodb+srv://USUARIO:SENHA@SEU_CLUSTER.mongodb.net/AutoEstetica?retryWrites=true&w=majority

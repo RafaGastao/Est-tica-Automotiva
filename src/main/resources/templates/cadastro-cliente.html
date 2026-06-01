@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Cliente</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Cadastro de Cliente</h1>
+
+    <form action="/cadastro-cliente" method="post">
+        <div class="grid">
+            <div>
+                <label>Nome:</label>
+                <input type="text" name="nome" required>
+            </div>
+            <div>
+                <label>CPF:</label>
+                <input type="text" name="cpf" inputmode="numeric" minlength="11" maxlength="11" pattern="[0-9]{11}" required>
+            </div>
+            <div>
+                <label>Telefone:</label>
+                <input type="text" name="telefone" required>
+            </div>
+            <div>
+                <label>E-mail:</label>
+                <input type="email" name="email" required>
+            </div>
+        </div>
+
+        <label>Placas dos veículos:</label>
+        <input type="text" name="placas" placeholder="ABC1D23, XYZ9A99">
+
+        <label>Senha:</label>
+        <input type="password" name="senha" minlength="8" required>
+
+        <label>
+            <input type="checkbox" name="aceiteLgpd" required>
+            Aceito o uso dos meus dados apenas para cadastro, contato e agendamento, conforme a LGPD.
+        </label>
+
+        <button type="submit">Cadastrar</button>
+        <a href="/login" class="btn">Voltar</a>
+    </form>
+
+    <p th:if="${erro}" th:text="${erro}" class="erro"></p>
+</div>
+</body>
+</html>

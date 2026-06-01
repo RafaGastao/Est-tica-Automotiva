@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Clientes</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="container wide">
+    <h1>Clientes</h1>
+
+    <div class="top-actions">
+        <a href="/gestor" class="btn">Painel</a>
+        <a href="/logout" class="btn">Sair</a>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Nome</th>
+            <th>CPF</th>
+            <th>Telefone</th>
+            <th>E-mail</th>
+            <th>Placas</th>
+            <th>Ação</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="cliente : ${clientes}">
+            <td th:text="${cliente.nome}"></td>
+            <td th:text="${cliente.cpf}"></td>
+            <td th:text="${cliente.telefone}"></td>
+            <td th:text="${cliente.email}"></td>
+            <td th:text="${cliente.placas}"></td>
+            <td>
+                <a class="btn" th:href="@{/gestor/clientes/{id}/editar(id=${cliente.id})}">Editar</a>
+                <a class="btn btn-danger" th:href="@{/gestor/clientes/{id}/excluir(id=${cliente.id})}">Excluir</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tipos de Serviço</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="container wide">
+    <h1>Tipos de Serviço</h1>
+
+    <div class="top-actions">
+        <a href="/gestor" class="btn">Painel</a>
+        <a href="/logout" class="btn">Sair</a>
+    </div>
+
+    <div class="card">
+        <h2>Novo serviço</h2>
+        <p th:if="${erro}" th:text="${erro}" class="erro"></p>
+        <form action="/gestor/servicos/salvar" method="post">
+            <div class="grid">
+                <div>
+                    <label>Nome:</label>
+                    <input type="text" name="nome" placeholder="Lavagem completa" required>
+                </div>
+                <div>
+                    <label>Preço vigente:</label>
+                    <input type="text" name="preco" placeholder="89.90" required>
+                </div>
+            </div>
+
+            <label>Descrição detalhada:</label>
+            <textarea name="descricao" required></textarea>
+
+            <button type="submit">Cadastrar serviço</button>
+        </form>
+    </div>
+
+    <h2>Serviços cadastrados</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Descrição</th>
+            <th>Preço</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="servico : ${servicos}">
+            <td th:text="${servico.nome}"></td>
+            <td th:text="${servico.descricao}"></td>
+            <td th:text="${'R$ ' + servico.preco}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

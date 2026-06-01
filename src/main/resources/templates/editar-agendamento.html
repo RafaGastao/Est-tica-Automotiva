@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Agendamento</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Editar Agendamento</h1>
+
+    <form th:action="${acaoSalvar}" method="post">
+        <label>Serviço:</label>
+        <select name="tipoServicoId" required>
+            <option th:each="servico : ${servicos}"
+                    th:value="${servico.id}"
+                    th:selected="${servico.id == agendamento.tipoServicoId}"
+                    th:text="${servico.nome + ' - R$ ' + servico.preco}"></option>
+        </select>
+
+        <label>Data:</label>
+        <input type="date" name="data" th:value="${agendamento.data}" required>
+
+        <label>Horário:</label>
+        <input type="time" name="horario" th:value="${agendamento.horario}" step="600" required>
+
+        <label>Observações:</label>
+        <textarea name="observacoes" th:text="${agendamento.observacoes}"></textarea>
+
+        <button type="submit">Salvar</button>
+        <a th:href="${voltar}" class="btn">Voltar</a>
+    </form>
+
+    <p th:if="${erro}" th:text="${erro}" class="erro"></p>
+</div>
+</body>
+</html>

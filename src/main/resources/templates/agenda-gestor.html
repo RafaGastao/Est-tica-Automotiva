@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Agenda de Serviços</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="container wide">
+    <h1>Agenda de Serviços</h1>
+
+    <div class="top-actions">
+        <a href="/gestor" class="btn">Painel</a>
+        <a href="/logout" class="btn">Sair</a>
+    </div>
+
+    <div class="card">
+        <form action="/gestor/agenda" method="get">
+            <div class="grid">
+                <div>
+                    <label>Data inicial:</label>
+                    <input type="date" name="data" th:value="${dataSelecionada}" required>
+                </div>
+                <div>
+                    <label>Visualização:</label>
+                    <select name="modo">
+                        <option value="dia" th:selected="${modo == 'dia'}">Diaria</option>
+                        <option value="semana" th:selected="${modo == 'semana'}">Semanal</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit">Filtrar</button>
+        </form>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Data</th>
+            <th>Horário</th>
+            <th>Cliente</th>
+            <th>Serviço</th>
+            <th>Status</th>
+            <th>Ação</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="agendamento : ${agendamentos}">
+            <td th:text="${agendamento.data}"></td>
+            <td th:text="${agendamento.horario}"></td>
+            <td th:text="${agendamento.nomeCliente}"></td>
+            <td th:text="${agendamento.nomeServico}"></td>
+            <td th:text="${agendamento.status}"></td>
+            <td>
+                <a class="btn" th:if="${agendamento.status.name() == 'AGENDADO'}"
+                   th:href="@{/gestor/agendamentos/{id}/editar(id=${agendamento.id})}">Editar</a>
+                <a class="btn btn-danger" th:if="${agendamento.status.name() == 'AGENDADO'}"
+                   th:href="@{/gestor/agendamentos/{id}/cancelar(id=${agendamento.id})}">Cancelar</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
