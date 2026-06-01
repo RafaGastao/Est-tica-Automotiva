@@ -1,6 +1,8 @@
 package com.mycompany.autoestetica.service;
 
 import com.mycompany.autoestetica.model.TipoServico;
+import com.mycompany.autoestetica.model.StatusAgendamento;
+import com.mycompany.autoestetica.repository.AgendamentoRepository;
 import com.mycompany.autoestetica.repository.TipoServicoRepository;
 import org.springframework.stereotype.Service;
 
@@ -12,9 +14,12 @@ import java.util.Optional;
 public class TipoServicoService {
 
     private final TipoServicoRepository tipoServicoRepository;
+    private final AgendamentoRepository agendamentoRepository;
 
-    public TipoServicoService(TipoServicoRepository tipoServicoRepository) {
+    public TipoServicoService(TipoServicoRepository tipoServicoRepository,
+                              AgendamentoRepository agendamentoRepository) {
         this.tipoServicoRepository = tipoServicoRepository;
+        this.agendamentoRepository = agendamentoRepository;
     }
 
     public TipoServico cadastrar(String nome, String descricao, String preco) {
@@ -34,6 +39,13 @@ public class TipoServicoService {
 
     public Optional<TipoServico> buscarPorId(String id) {
         return tipoServicoRepository.findById(id);
+    }
+
+    public void excluir(String id) {
+        if (agendamentoRepository.existsByTipoServicoIdAndStatus(id, StatusAgendamento.AGENDADO)) {
+            throw new IllegalStateException("Não é possível excluir um serviço com agendamentos ativos.");
+        }
+        tipoServicoRepository.deleteById(id);
     }
 
     public void cadastrarPadroesSeNecessario() {

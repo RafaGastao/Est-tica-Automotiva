@@ -43,6 +43,7 @@
             <th>Nome</th>
             <th>Descrição</th>
             <th>Preço</th>
+            <th>Ações</th>
         </tr>
         </thead>
         <tbody>
@@ -50,6 +51,12 @@
             <td th:text="${servico.nome}"></td>
             <td th:text="${servico.descricao}"></td>
             <td th:text="${'R$ ' + servico.preco}"></td>
+            <td>
+                <form th:action="@{/gestor/servicos/{id}/excluir(id=${servico.id})}" method="post"
+                      onsubmit="return confirm('Deseja excluir este tipo de serviço?');">
+                    <button type="submit" class="btn-danger">Excluir</button>
+                </form>
+            </td>
         </tr>
         </tbody>
     </table>

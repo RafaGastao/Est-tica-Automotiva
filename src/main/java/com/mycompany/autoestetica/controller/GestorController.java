@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.time.LocalDate;
 import java.util.HashMap;
@@ -131,6 +132,21 @@ public class GestorController {
             model.addAttribute("servicos", tipoServicoService.listar());
             return "servicos";
         }
+    }
+
+    @PostMapping("/gestor/servicos/{id}/excluir")
+    public String excluirServico(@PathVariable String id,
+                                 RedirectAttributes redirectAttributes,
+                                 HttpSession session) {
+        if (!gestor(session)) {
+            return "redirect:/login";
+        }
+        try {
+            tipoServicoService.excluir(id);
+        } catch (RuntimeException ex) {
+            redirectAttributes.addFlashAttribute("erro", ex.getMessage());
+        }
+        return "redirect:/gestor/servicos";
     }
 
     @GetMapping("/gestor/agenda")

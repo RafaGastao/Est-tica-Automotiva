@@ -15,5 +15,6 @@ public interface AgendamentoRepository extends MongoRepository<Agendamento, Stri
     List<Agendamento> findByClienteIdOrderByDataAscHorarioAsc(String clienteId);
     List<Agendamento> findByDataOrderByHorarioAsc(LocalDate data);
     List<Agendamento> findByDataBetweenOrderByDataAscHorarioAsc(LocalDate inicio, LocalDate fim);
+    boolean existsByTipoServicoIdAndStatus(String tipoServicoId, StatusAgendamento status);
     void deleteByClienteId(String clienteId);
 }
